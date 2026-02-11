@@ -1,0 +1,37 @@
+This PR implements the search() method in PostgresMemoryStore using EmbeddingService to enable semantic similarity search over stored memory embeddings.
+
+Closes #526
+What This PR Does
+
+Integrates EmbeddingService to generate query embeddings
+
+Uses cosine similarity for vector search
+
+Performs similarity search directly in PostgreSQL
+
+Returns top-k most relevant memory entries
+
+Handles empty query & edge cases
+
+Adds basic validation and error handling
+
+Design Approach
+
+Generate embedding for the search query.
+
+Use PostgreSQL vector similarity (<=> operator for cosine distance, assuming pgvector).
+
+Order results by similarity.
+
+Return top k matches.
+Assumptions
+
+PostgreSQL with pgvector extension enabled
+
+Table schema:
+CREATE TABLE memories (
+    id UUID PRIMARY KEY,
+    content TEXT NOT NULL,
+    embedding VECTOR(1536),
+    created_at TIMESTAMP DEFAULT NOW()
+);
